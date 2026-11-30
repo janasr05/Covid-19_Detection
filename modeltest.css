@@ -1,0 +1,430 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    width: 100%;
+    height: 500vh;
+
+}
+.fullheater{
+    width: 100%;
+    height: 100vh;
+    background-image: url("https://vegina-store.myshopify.com/cdn/shop/files/slider1.jpg?v=1613781673");
+    background-position: center;
+    background-size: cover;
+    object-fit: contain;
+    background-repeat: no-repeat;
+}
+header{
+    width: 700px;
+    height: 60px;
+    border-radius: 50px;
+    border: none;
+    background-color:white;
+    color: gray;
+    font-family: Arial;
+    font-family: 13px;
+    display: flex;
+   justify-content: space-between;
+   position: absolute;
+   top: 20px;
+   right: 20px;
+}
+header ul{
+    display: flex;
+    text-decoration: none;
+    align-items: center;
+    
+   
+    
+} 
+header li{
+    list-style-type: none;
+    padding-left: 20%;
+    text-align: center;
+    
+
+    
+}
+.fullheater h1{
+    font-size: 50px;
+   
+ 
+
+}
+.fullheatertext{
+    position: absolute;
+    top: 40%;
+    right:20%;
+    color: white;
+
+}
+.fullheatertext p{
+    padding-left: 40%;
+    font-size: 20px;
+}
+.fullheater button{
+    width: 150px;
+    height: 50px;
+    border-radius: 50px;
+    border: none;
+    margin-left: 60%;
+    margin-top: 6%;
+    font-weight: bold;
+
+
+    
+}
+hr{
+    border-top: none;
+    padding-top: 15%;
+    color: gray;
+    border: 0 10px;
+    border-left: none;
+    border-right: none;
+}
+.asidedivv{
+    width: 250px;
+    height: 100vh;
+    background-color: rgba(255,255,255,0.2);
+    padding: 2%;
+    position:absolute ;
+    transform: translateX(-100%);
+    transition: 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.759);
+    backdrop-filter: blur(15px);
+
+    
+
+   
+}
+ul{
+    cursor: pointer;
+}
+.asidedivv.show{
+    transform: translateX(0);
+}
+.profileset{
+    display: flex;
+    padding: 1%;
+
+}
+.fullheater img{
+    width: 50px;
+    height: 50px;
+    border-radius: 50px;
+    
+
+}
+.profileset p,small{
+    padding-left: 5%;
+    padding-top: 3%;
+    color: white;
+}
+.asidediv p{
+    font-size: 20px;
+    color: white;
+    padding-left:2%;
+   padding: 1%;
+    
+}
+.asidediv ul{
+ 
+  margin-left: 2%;
+
+}
+.asidediv li{
+    text-decoration: none;
+    list-style-type: none;
+    padding-top:20px ;
+    color: gray;
+}
+i{
+    padding: 1%;
+    margin-right: 3%;
+    color: gray;
+}
+.secondimage img{
+    width: 150px;
+    height:150px;
+    border-radius:50%;
+    border: 1px solid #d9d4d4;
+    
+
+}
+.secondimage{
+    
+    display: grid;
+    grid-template-columns: repeat(6,1fr);
+    gap: 3%;
+    margin-left: 13%;
+    margin-top: 3%;
+    margin-bottom: 4%;
+    
+}
+
+#secondpard h1{
+    color: black;
+    font-size: 35px;
+   text-align: center;
+   margin-top: 3%;
+}
+#secondpard{
+    width: 100%;
+   height: auto;
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    
+    background: #f0ecec;
+    overflow: visible;
+   
+    
+
+}
+.secondimage p{
+    color:gray;
+    margin-left: 25%;
+    margin-top: 4%;
+}
+.cards img{
+    width: 200px;
+    height:200px;
+
+}
+.cards{
+    width: 202px;
+    height: 350px;
+    border: 1px solid #e5e0e0;
+    border-radius: 10px;
+    margin-left: 5%;
+    margin-top: 5%;
+    text-align: center;
+    transition: 0.7s ease;
+    box-shadow: 0px 10px 30px rgba(60, 58, 58, 0.2);
+
+   
+
+
+   
+   
+   
+    
+}
+.headerimage{
+    position: absolute;
+    margin-left: 3%;
+    margin-top: 2%;
+   
+    
+}
+.likeorder{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    margin-top: 5%;
+}
+.like,.order{
+    border: none;
+    background: none;
+
+}
+#updatedata{
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background-color: #35323241;
+    backdrop-filter: blur(4px);
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    z-index: 1000;
+
+}
+.updatesubdiv{
+    width: 300px;
+    height: 400px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+   align-items: center;
+   justify-content: space-around;
+   border-radius: 10px;
+
+
+}
+.updatesubdiv input{
+    width: 250px;
+    height: 50px;
+    border-radius: 50px;
+    border: 1px solid rgb(163, 158, 158);
+    margin-top: 10%;
+}
+/* hr{
+    position: absolute;
+} */
+
+.cards:hover{
+    transform: scale(1.4);
+   
+}
+.title,.price,.category{
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif  ;
+     margin-top: 3%;
+}
+.price{
+    color: red;
+}
+
+
+
+
+#produtslist{
+    width: 100%;
+    height:auto;
+ 
+ 
+     flex-direction: row;
+     display: none;
+     flex-wrap: wrap;
+     padding: 5%;
+      background:white;
+           overflow: visible;
+           
+
+}
+
+.image{
+    width: 100%;
+    height:500px;
+    background-color: rgb(238, 233, 238);
+    
+    background-image: url("https://vegina-store.myshopify.com/cdn/shop/files/dealbanner.webp?v=1705901282");
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    
+   
+
+    
+}
+.model img{
+    width: 190px;
+    height: 160px;
+    
+}
+.recent{
+    width: 800px;
+    height: 300px;
+    background-color: white;
+    border-radius: 20px;
+   position: absolute;
+   justify-content: space-between;
+   align-items: center;
+   flex-direction: column;
+   flex-direction: row;
+   right: 0;
+   top: 15%;
+  display: none;
+   z-index: 100;
+   
+
+} 
+.home:hover .recent{
+    display: block;
+} 
+.recent img{
+    width: 350px;
+    height: 300px;
+}
+
+.updatesubdiv button{
+    width: 100px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid gray;
+    margin-top: 5%;
+    
+}
+.p{
+    padding-left:  16%;
+    padding-top: 5%;
+}
+.image div{
+    color: white;
+   
+    
+    
+}
+.p{
+    margin-left: 35px;
+    font-size: 25px;
+    color: aliceblue;
+}
+
+.image h2{
+    font-size:30px;
+   padding-left: 20%;
+   color: white;
+}
+.image button{
+    width: 150px;
+    height: 50px;
+    border-radius: 20px;
+    border: none;
+    margin-top: 4%;
+    margin-left:23%;
+    
+
+
+}
+.time{
+    display: flex;
+  text-align: center;
+  margin-left: 10%;
+  margin-top: 5%;
+  color: #d9d4d4;
+    
+   
+   
+}
+.time div{
+ 
+  background-color: darkgoldenrod;
+  
+  border-radius: 10px;
+  width: 70px;
+  height: 60px;
+  margin-left: 4%;
+
+  
+ 
+}
+.time h3{
+    
+    font-size: 30px;
+
+
+}
+#createdata{
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background-color: #3b38384e;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* .image:hover .time div h3{
+    background-color: #d9d4d4;
+} */
+
+

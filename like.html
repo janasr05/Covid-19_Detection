@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy Vegist</title>
+
+<style>
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf7f2;
+}
+
+/* Heading */
+
+.heading {
+    width: 85%;
+    margin: auto;
+    padding: 25px;
+    background: white;
+    text-align: center;
+    color: #333;
+}
+
+/* Product Cards */
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+    padding: 30px 7%;
+}
+
+.card {
+    background: white;
+    text-align: center;
+    padding-bottom: 20px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    padding: 15px;
+}
+
+.card h3 {
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.price {
+    color: red;
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+
+.card-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.card-buttons button {
+    width: 45px;
+    height: 45px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: white;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Like */
+
+.like-btn.active {
+    color: red;
+    border-color: red;
+}
+
+/* Order */
+
+.card-buttons .order-btn {
+    width: 80px;
+    border-radius: 25px;
+    font-size: 14px;
+}
+
+.order-btn:hover {
+    background: #85a82b;
+    color: white;
+}
+
+/* Rating */
+
+.rating {
+    color: orange;
+    font-size: 25px;
+    margin-top: 15px;
+}
+
+/* Popup */
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 100;
+}
+
+.popup.show {
+    display: flex;
+}
+
+.popup-box {
+    background: white;
+    width: 420px;
+    max-width: 100%;
+    padding: 30px;
+    border-radius: 12px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.popup-box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.popup-box label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.popup-box input,
+.popup-box textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    font-size: 15px;
+}
+
+.popup-box input:focus,
+.popup-box textarea:focus {
+    border-color: #85a82b;
+}
+
+.popup-box textarea {
+    height: 85px;
+    resize: none;
+}
+
+/* Total */
+
+.total {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 10px 0 20px;
+}
+
+/* Submit */
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #85a82b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #6d8d1e;
+}
+
+/* Success */
+
+#successMessage {
+    text-align: center;
+    color: green;
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Tablet */
+
+@media(max-width: 1000px) {
+
+    .product-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+/* Mobile */
+
+@media(max-width: 600px) {
+
+    .product-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .card img {
+        height: 150px;
+    }
+
+    .card h3 {
+        font-size: 16px;
+    }
+
+    .card-buttons {
+        gap: 5px;
+    }
+
+    .card-buttons button {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+
+    .card-buttons .order-btn {
+        width: 65px;
+        font-size: 12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<h2 class="heading">BUY VEGIST</h2>
+
+<!-- Product Container -->
+
+<div class="product-container" id="productList"></div>
+
+
+<!-- Order Popup -->
+
+<div class="popup" id="orderPopup">
+
+    <div class="popup-box">
+
+        <button class="close" onclick="closePopup()">×</button>
+
+        <h2>Order Details</h2>
+
+        <form id="orderForm">
+
+            <label>Product Name</label>
+            <input type="text" id="productName" readonly>
+
+            <label>Your Name</label>
+            <input type="text" id="customerName"
+                placeholder="Enter your name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone"
+                placeholder="Enter phone number"
+                pattern="[0-9]{10}"
+                maxlength="10" required>
+
+            <label>Address</label>
+            <textarea id="address"
+                placeholder="Enter your address" required></textarea>
+
+            <label>Quantity</label>
+            <input type="number" id="quantity"
+                min="1" value="1" required>
+
+            <p class="total">
+                Total Price: ₹<span id="totalPrice">0</span>
+            </p>
+
+            <button type="submit" class="submit-btn">
+                Place Order
+            </button>
+
+        </form>
+
+        <div id="successMessage"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* Product Data */
+
+let products = [
+
+    {
+        id: 1,
+        title: "Red beans",
+        price: 31,
+        image: "https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=400"
+    },
+
+    {
+        id: 2,
+        title: "Mung beans",
+        price: 31,
+        image: "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=400"
+    },
+
+    {
+        id: 3,
+        title: "Natural soyabean",
+        price: 14,
+        image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400"
+    },
+
+    {
+        id: 4,
+        title: "Almonds whole",
+        price: 14,
+        image: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=400"
+    },
+
+    {
+        id: 5,
+        title: "Mogra kesar",
+        price: 35,
+        image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400"
+    }
+
+];
+
+
+/* Display Products */
+
+let html = "";
+
+products.forEach(function(item) {
+
+    html += `
+
+        <div class="card">
+
+            <img src="${item.image}" alt="${item.title}">
+
+            <h3>${item.title}</h3>
+
+            <p class="price">₹${item.price}.00</p>
+
+            <div class="card-buttons">
+
+                <button class="like-btn"
+                    onclick="likeProduct(this)">
+                    ♡
+                </button>
+
+                <button class="order-btn"
+                    onclick="openPopup(${item.id})">
+                    Order
+                </button>
+
+            </div>
+
+            <div class="rating">★★★★★</div>
+
+        </div>
+
+    `;
+
+});
+
+document.getElementById("productList").innerHTML = html;
+
+
+/* Like Function */
+
+function likeProduct(button) {
+
+    button.classList.toggle("active");
+
+    if(button.classList.contains("active")) {
+
+        button.innerHTML = "♥";
+
+    }
+    else {
+
+        button.innerHTML = "♡";
+
+    }
+
+}
+
+
+/* Open Popup */
+
+let selectedProduct = null;
+
+function openPopup(id) {
+
+    selectedProduct = products.find(function(item) {
+
+        return item.id === id;
+
+    });
+
+    document.getElementById("orderPopup").classList.add("show");
+
+    document.getElementById("productName").value =
+        selectedProduct.title;
+
+    document.getElementById("quantity").value = 1;
+
+    document.getElementById("totalPrice").innerHTML =
+        selectedProduct.price;
+
+    document.getElementById("successMessage").innerHTML = "";
+
+    document.getElementById("orderForm").style.display = "block";
+
+}
+
+
+/* Quantity Calculation */
+
+document.getElementById("quantity").addEventListener("input", function() {
+
+    let quantity = Number(this.value);
+
+    if(quantity < 1 || !Number.isInteger(quantity)) {
+
+        document.getElementById("totalPrice").innerHTML = 0;
+
+        return;
+
+    }
+
+    let total = selectedProduct.price * quantity;
+
+    document.getElementById("totalPrice").innerHTML = total;
+
+});
+
+
+/* Close Popup */
+
+function closePopup() {
+
+    document.getElementById("orderPopup").classList.remove("show");
+
+    document.getElementById("orderForm").reset();
+
+}
+
+
+/* Place Order */
+
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("customerName").value;
+
+    let phone = document.getElementById("phone").value;
+
+    let address = document.getElementById("address").value;
+
+    let quantity = Number(document.getElementById("quantity").value);
+
+    let product = selectedProduct.title;
+
+    let total = selectedProduct.price * quantity;
+
+
+    let orderDetails = {
+
+        name: name,
+        phone: phone,
+        address: address,
+        product: product,
+        quantity: quantity,
+        total: total
+
+    };
+
+
+    console.log(orderDetails);
+
+
+    document.getElementById("orderForm").style.display = "none";
+
+    document.getElementById("successMessage").innerHTML =
+        "✓ Order placed successfully!";
+
+});
+
+
+/* Click Outside Popup */
+
+document.getElementById("orderPopup").addEventListener("click", function(e) {
+
+    if(e.target === this) {
+
+        closePopup();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

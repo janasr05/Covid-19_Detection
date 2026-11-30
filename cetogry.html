@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category Filter</title>
+
+    <style>
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+        }
+
+        /* Category Section */
+
+        .category-section {
+            width: 100%;
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 30px;
+            margin-bottom: 40px;
+            color: #444;
+        }
+
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 25px;
+        }
+
+        .category-card {
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .category-card img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .category-card p {
+            margin-top: 15px;
+            color: #555;
+        }
+
+        /* Product Section */
+
+        .product-section {
+            width: 100%;
+            padding: 40px 5%;
+            display: none;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .product-header h2 {
+            margin: 0;
+        }
+
+        .close-btn {
+            border: none;
+            background: #d47b65;
+            color: white;
+            font-size: 25px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .all-btn {
+            padding: 10px 25px;
+            border: none;
+            background: #d49b58;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            padding-bottom: 20px;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            margin-top: 15px;
+            color: #444;
+        }
+
+        .product-card p {
+            margin-top: 10px;
+            color: #777;
+        }
+
+        /* Customer Section */
+
+        .customer-section {
+            width: 100%;
+            padding: 70px 5%;
+            background: #fafafa;
+            text-align: center;
+        }
+
+        .customer-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .customer-card {
+            padding: 30px;
+        }
+
+        .customer-card h3 {
+            margin: 15px 0;
+        }
+
+        .customer-card p {
+            color: #777;
+            line-height: 1.8;
+        }
+
+        .stars {
+            color: #d6a65c;
+            margin-top: 15px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 768px) {
+
+            .category-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .product-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 480px) {
+
+            .category-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-list {
+                grid-template-columns: 1fr;
+            }
+
+            .customer-list {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card img {
+                width: 100px;
+                height: 100px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Category Section -->
+
+    <section class="category-section">
+
+        <h2>Shop by Category</h2>
+
+        <div class="category-list">
+
+            <div class="category-card" onclick="showProducts('All')">
+                <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=300" alt="All">
+                <p>All</p>
+            </div>
+
+            <div class="category-card" onclick="showProducts('Fruits')">
+                <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=300" alt="Fruits">
+                <p>Fruits</p>
+            </div>
+
+            <div class="category-card" onclick="showProducts('Watermelon')">
+                <img src="https://images.unsplash.com/photo-1563114773-84221bd62daa?w=300" alt="Watermelon">
+                <p>Watermelon</p>
+            </div>
+
+            <div class="category-card" onclick="showProducts('Fish')">
+                <img src="https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=300" alt="Fish">
+                <p>Fish</p>
+            </div>
+
+            <div class="category-card" onclick="showProducts('Banana')">
+                <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300" alt="Banana">
+                <p>Banana</p>
+            </div>
+
+            <div class="category-card" onclick="showProducts('Vegetables')">
+                <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300" alt="Vegetables">
+                <p>Vegetables</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Product Section -->
+
+    <section class="product-section" id="productSection">
+
+        <div class="product-header">
+
+            <h2 id="categoryTitle">Products</h2>
+
+            <div>
+                <button class="all-btn" onclick="showProducts('All')">
+                    All
+                </button>
+
+                <button class="close-btn" onclick="closeProducts()">
+                    &times;
+                </button>
+            </div>
+
+        </div>
+
+        <div class="product-list" id="productList">
+
+        </div>
+
+    </section>
+
+
+    <!-- Customer Section -->
+
+    <section class="customer-section">
+
+        <h2>Our Customer Say</h2>
+
+        <div class="customer-list">
+
+            <div class="customer-card">
+
+                <h1>❝</h1>
+
+                <h3>Friendly Support</h3>
+
+                <p>
+                    Excellent support. We wanted to make certain
+                    changes in theme. The team was prompt and
+                    helped us to customise the theme.
+                </p>
+
+                <h3>By Haricharans</h3>
+
+                <div class="stars">★★★★★</div>
+
+            </div>
+
+
+            <div class="customer-card">
+
+                <h1>❝</h1>
+
+                <h3>For Customer Support</h3>
+
+                <p>
+                    I am pretty happy with the theme.
+                    Excellent customer service and
+                    friendly support.
+                </p>
+
+                <h3>By Logicalguru</h3>
+
+                <div class="stars">★★★★★</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        // Product Data
+
+        let products = [
+
+            {
+                title: "Fresh Apple",
+                category: "Fruits",
+                price: 140,
+                image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=500"
+            },
+
+            {
+                title: "Orange",
+                category: "Fruits",
+                price: 100,
+                image: "https://images.unsplash.com/photo-1547514701-42782101795e?w=500"
+            },
+
+            {
+                title: "Green Apple",
+                category: "Fruits",
+                price: 120,
+                image: "https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?w=500"
+            },
+
+            {
+                title: "Fresh Watermelon",
+                category: "Watermelon",
+                price: 80,
+                image: "https://images.unsplash.com/photo-1563114773-84221bd62daa?w=500"
+            },
+
+            {
+                title: "Sweet Watermelon",
+                category: "Watermelon",
+                price: 90,
+                image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=500"
+            },
+
+            {
+                title: "Fresh Fish",
+                category: "Fish",
+                price: 250,
+                image: "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=500"
+            },
+
+            {
+                title: "Banana",
+                category: "Banana",
+                price: 60,
+                image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=500"
+            },
+
+            {
+                title: "Fresh Vegetables",
+                category: "Vegetables",
+                price: 100,
+                image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500"
+            }
+
+        ];
+
+
+        // Category Filter Function
+
+        function showProducts(category) {
+
+            let data = [];
+
+            if (category === "All") {
+
+                data = products;
+
+            }
+
+            else {
+
+                data = products.filter(function(item) {
+
+                    return item.category === category;
+
+                });
+
+            }
+
+
+            // Product Section Show
+
+            document.getElementById("productSection").style.display = "block";
+
+
+            // Category Title Change
+
+            
+
+
+            // Product Display
+
+            let html = "";
+
+            data.forEach(function(item) {
+
+                html += `
+
+                    <div class="product-card">
+
+                        <img src="${item.image}" alt="${item.title}">
+
+                        <h3>${item.title}</h3>
+
+                        <p>Price: ₹${item.price}</p>
+
+                    </div>
+
+                `;
+
+            });
+
+
+            document.getElementById("productList").innerHTML = html;
+
+        }
+
+
+        // Close Button Function
+
+        function closeProducts() {
+
+            document.getElementById("productSection").style.display = "none";
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sign In</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #cfd0ff, #f1e6f6, #ffd3d8);
+        }
+
+        .card {
+            width: 900px;
+            height: 500px;
+            display: flex;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        /* Left: form */
+        .form-side {
+            width: 50%;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        a {
+            color: #4a4de7;
+            font-size: 10px;
+            text-decoration: none;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            height: 38px;
+            border: none;
+            border-radius: 6px;
+            background: #f3f4fb;
+            padding: 0 12px;
+            font-size: 12px;
+            margin-bottom: 18px;
+            outline: none;
+        }
+
+        .remember {
+            font-size: 11px;
+            margin-bottom: 18px;
+        }
+
+        button {
+            width: 100%;
+            height: 40px;
+            border: none;
+            border-radius: 6px;
+            background: #4a4de7;
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .signup {
+            font-size: 10px;
+            margin-top: 16px;
+        }
+
+        /* Right: blue circle + image */
+        .art {
+            width: 50%;
+            background: #3d3fd3;
+            /* margin: 12px 12px 12px 0; */
+            border-radius: 10px 50% 50% 10px / 10px 60% 60% 12px;
+            overflow: hidden;
+        }
+
+        .art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="art">
+            <img src="your-image.png" alt="">
+        </div>
+
+        <div class="form-side">
+            <h1>Sign In to your Account</h1>
+
+            <form>
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter Email">
+
+                <div class="row">
+                    <label for="password">Password</label>
+                    <a href="#">Forgot password?</a>
+                </div>
+                <input type="password" id="password" placeholder="Enter Password">
+
+                <div class="remember">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Remember me</label>
+                </div>
+
+                <button type="submit">SIGN IN</button>
+            </form>
+
+            <p class="signup">Not registered yet? <a href="#">Create an account</a></p>
+        </div>
+
+
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar Toggle</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #001b55, #650044, #180c48, #e00055);
+            color: white;
+        }
+
+        /* Menu Icon */
+
+        #menuBtn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 55px;
+            height: 55px;
+            background: #171329;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        /* Aside */
+
+        #sidebar {
+            position: fixed;
+            top: 15px;
+            left: -300px;
+            width: 270px;
+            height: calc(100vh - 30px);
+            padding: 25px;
+            background: rgba(15, 10, 35, 0.95);
+            border: 1px solid #7625ff;
+            border-radius: 15px;
+            overflow-y: auto;
+            transition: 0.4s ease;
+            z-index: 999;
+        }
+
+        /* Active Class */
+
+        #sidebar.active {
+            left: 15px;
+        }
+
+        .profile {
+            margin-top: 55px;
+            margin-bottom: 25px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #555;
+            margin: 20px 0;
+        }
+
+        h3 {
+            margin: 20px 0 12px;
+        }
+
+        p {
+            padding: 12px;
+            margin: 5px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #ddd;
+        }
+
+        p:hover {
+            background: #4920a0;
+            color: white;
+        }
+
+        main {
+            padding: 100px 40px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Menu Button -->
+
+    <button id="menuBtn">☰</button>
+
+    <!-- Sidebar -->
+
+    <aside id="sidebar">
+
+        <div class="profile">
+            <h2>Good Day 👋</h2>
+            <h3>Janani M</h3>
+        </div>
+
+        <hr>
+
+        <h3>Dashboard</h3>
+        <p>▣ Dashboard</p>
+
+        <h3>Workspace</h3>
+        <p>▣ My Project</p>
+        <p>▣ My Tasks</p>
+        <p>▣ Team</p>
+
+        <h3>Inbox</h3>
+        <p>✉ Mail</p>
+        <p>▤ Message</p>
+
+        <h3>Notification</h3>
+        <p>♧ Notification</p>
+
+        <hr>
+
+        <h3>Queries / Features</h3>
+        <p>◈ Project Management</p>
+        <p>◈ Development / Engineering</p>
+        <p>◈ UX / UI Designer</p>
+
+        <hr>
+
+        <h3>Settings</h3>
+        <p>⚙ Settings</p>
+
+        <hr>
+
+        <p>© Quantum Creative</p>
+
+    </aside>
+
+    <main>
+        <h1>Welcome Dashboard</h1>
+    </main>
+
+    <!-- JavaScript -->
+
+    <script>
+
+        let menuBtn = document.getElementById("menuBtn");
+
+        let sidebar = document.getElementById("sidebar");
+
+        menuBtn.onclick = function() {
+
+            sidebar.classList.toggle("active");
+
+        };
+
+    </script>
+
+</body>
+
+</html>

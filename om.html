@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="om.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div>
+            <i class="fa-brands fa-google" style="color: rgb(236, 234, 227);"></i>
+            <i class="fa-solid fa-envelope" style="color: rgb(236, 234, 227);"></i>
+            <i class="fa-brands fa-linkedin" style="color: rgb(236, 234, 227);"></i>
+            <i class="fa-brands fa-facebook" style="color: rgb(236, 234, 227);"></i>
+            <i class="fa-brands fa-tiktok" style="color: rgb(236, 234, 227);"></i>
+        </div>
+        <div>
+            <p>Jananim604@gmail.comp</p>
+        </div>
+    </header>
+    <div class="searchpade">
+        <img class="logo"
+            src="https://grocerystore-shop.myshopify.com/cdn/shop/files/logo-13.svg?v=1676482751&width=352" alt="">
+        <input type="text" id="search" placeholder="Search our store">
+        <div>
+            <i class="fa-regular fa-user" style="color: rgb(12, 11, 10);"></i>
+            <i class="fa-regular fa-heart" style="color: rgb(12, 11, 10);"></i>
+            <i class="fa-regular fa-bell" style="color: rgb(12, 11, 10);"></i>
+        </div>
+
+    </div>
+    <div class="mainimage">
+        <div>
+            <p>FRESH $ HEALTHY FOOD-2022</p>
+            <H1>ORGANIC</H1>
+            <p class="mainp">organic food is grown without the use of synthetic chemicals,such as human-made<br>
+                pesticides.</p>
+            <button>
+                SHOP NOW
+            </button>
+        </div>
+
+    </div>
+    <div class="typediv">
+        <p>ORGANIC FOOD</p>
+        <h1>Food Category</h1>
+        <div class="imagetype">
+            <div class="type" onclick="product('All')">
+                <img src="https://grocerystore-shop.myshopify.com/cdn/shop/files/vegist-organic-categories-icon-06.png?v=1655198545"
+                    alt="">
+
+            </div>
+            <div class="type" onclick="product('Fruits')">
+                <img src="https://grocerystore-shop.myshopify.com/cdn/shop/files/vegist-organic-categories-icon-05.png?v=1655198545"
+                    alt="">
+                <p></p>
+            </div>
+            <div class="type" onclick="product('Watermelon')">
+                <img src="https://grocerystore-shop.myshopify.com/cdn/shop/files/vegist-organic-categories-icon-08.png?v=1655198545"
+                    alt="">
+                <p></p>
+            </div class="type">
+            <div class="type" onclick="product('Fish')">
+                <img src="https://grocerystore-shop.myshopify.com/cdn/shop/files/vegist-organic-categories-icon-01.png?v=1655198545"
+                    alt="">
+                <p></p>
+            </div>
+            <div class="type" onclick="product('Banana')">
+                <img src="https://grocerystore-shop.myshopify.com/cdn/shop/files/vegist-organic-categories-icon-02.png?v=1655198545"
+                    alt="">
+                <p></p>
+            </div>
+            <div class="type" onclick="product('Vegetables')">
+                <img src="https://grocerystore-shop.myshopify.com/cdn/shop/files/vegist-organic-categories-icon-07.png?v=1655198545"
+                    alt="">
+                <p></p>
+            </div>
+        </div>
+    </div>
+    <div id="tabledata"></div>
+    <div>
+        <input type="text" id="imagee" placeholder="image">
+        <input type="text" id="titlee" placeholder="title">
+        <input type="text" id="categorye" placeholder="category">
+        <input type="number" id="pricee" placeholder="price">
+        <button onclick="update()">update</button>
+    </div>
+    <div>
+        <input type="text" id="cimagee" placeholder="image">
+        <input type="text" id="ctitlee" placeholder="title">
+        <input type="text" id="ccategorye" placeholder="category">
+        <input type="number" id="cpricee" placeholder="price">
+        <button onclick="create()">craete</button>
+    </div>
+    <input type="text" id="searchh" placeholder="search">
+    <div class="frist">
+        <p class="lorem">Lorem, ipsum dolor.</p>
+        <p>Lorem, ipsum.</p>
+    </div>
+    <i onclick="go()" class="fa-regular fa-heart" style="color: rgb(202, 71, 42);"></i>
+
+    <script>
+        let products = [
+            {
+                id: 1,
+                title: "Fresh Apple",
+                category: "Fruits",
+                price: 140,
+                image: "https://vegina-store.myshopify.com/cdn/shop/files/product-17-59.jpg?v=1717591468&width=352"
+            },
+
+            {
+                id: 2,
+                title: "Orange",
+                category: "Fruits",
+                price: 100,
+                image: "https://vegina-store.myshopify.com/cdn/shop/files/product-17-27.jpg?v=1717579656&width=352"
+            },
+
+            {
+                id: 3,
+                title: "Green Apple",
+                category: "Fruits",
+                price: 120,
+                image: "https://vegina-store.myshopify.com/cdn/shop/files/product-17-22.jpg?v=1717505433&width=352"
+            },
+
+            {
+                id: 4,
+                title: "Fresh Watermelon",
+                category: "Watermelon",
+                price: 80,
+                image: "https://vegina-store.myshopify.com/cdn/shop/files/product-17-47.jpg?v=1717582560&width=352"
+            },
+
+            {
+                id: 5,
+                title: "Sweet Watermelon",
+                category: "Watermelon",
+                price: 90,
+                image: "https://vegina-store.myshopify.com/cdn/shop/files/product-17-44.jpg?v=1717580920&width=352"
+            },
+
+            {
+                id: 6,
+                title: "Fresh Fish",
+                category: "Fish",
+                price: 250,
+                image: "https://vegina-store.myshopify.com/cdn/shop/files/product-17-20_384bda46-d7a8-41e8-81e3-a2f978eb107b.jpg?v=1717505368&width=352"
+            },
+
+            {
+                id: 7,
+                title: "Banana",
+                category: "Banana",
+                price: 60,
+                image: "https://vegina-store.myshopify.com/cdn/shop/files/product-17-35.jpg?v=1717579972&width=352"
+            },
+
+            {
+                id: 8,
+                title: "Fresh Vegetables",
+                category: "Vegetables",
+                price: 100,
+                image: "https://vegina-store.myshopify.com/cdn/shop/files/product-17-37.jpg?v=1717580540&width=352"
+            },
+            {
+                id: 9,
+                title: "Fresh Apple",
+                category: "Fruits",
+                price: 140,
+                image: "https://vegina-store.myshopify.com/cdn/shop/files/product-17-59.jpg?v=1717591468&width=352"
+            },
+
+            {
+                id: 10,
+                title: "Orange",
+                category: "Fruits",
+                price: 100,
+                image: "https://vegina-store.myshopify.com/cdn/shop/files/product-17-27.jpg?v=1717579656&width=352"
+            },
+
+
+        ];
+        localStorage.setItem("products", JSON.stringify(products));
+        products = JSON.parse(localStorage.getItem("products")) || [];
+        let etidId = null;
+
+        function product(types) {
+            let data = [];
+            if (types === "All") {
+                data = products;
+            }
+            else {
+                data = products.filter(function (item) {
+                    return item.category === types;
+                })
+            }
+            display(data);
+            localStorage.setItem("data", JSON.stringify(data));
+            document.getElementById("tabledata").style.display = "flex";
+        }
+
+        function display(data) {
+            let table = document.getElementById("tabledata");
+            table.innerHTML = "";
+            data.forEach(function (item) {
+                table.innerHTML += `
+            <div class="cards">
+                <img src="${item.image}">
+                <p>${item.id}</p>
+                <h1>${item.title}</h1>
+                <p>${item.category}</p>
+                <p>${item.price}</p>
+                 <button class="like" onclick="like(this)"><i class="fa-regular fa-heart" style="color: rgb(12, 11, 10);"></i></button>
+                 <div>
+                    <button onclick="del(${item.id})"><i class="fa-solid fa-trash" style="color: rgb(12, 11, 10);"></i></button>
+                    <button onclick="etid(${item.id})"><i class="fa-solid fa-trash" style="color: rgb(12, 11, 10);"></i></button>
+                  
+                    </div>
+                
+                
+                </div>`;
+
+            });
+        }
+          function like(utton){
+            utton.classList.toggle("active")
+            if(utton.classList.contains("active")){
+                utton.innerHTML='<i class="fa-solid fa-heart" style="color: rgb(202, 71, 42);"></i>';
+            }
+            else{
+                utton.innerHTML='<i class="fa-regular fa-heart" style="color: rgb(202, 71, 42);"></i>';
+            }
+          }
+
+        document.getElementById("searchh").addEventListener("input", function () {
+            let title = this.value.toLowerCase().trim();
+
+            let category = this.value.toLowerCase().trim();
+            let price = this.value;
+
+            let result = products.filter(function (item) {
+                return item.title.toLowerCase().startsWith(title) ||
+
+                    item.category.toLowerCase().startsWith(category) ||
+                    item.price.toString().startsWith(price);
+            });
+            display(result);
+        })
+        function del(id) {
+            let item = products.filter(function (item) {
+                return item.id != id;
+            });
+            products = item;
+            display(products);
+        }
+
+        function create() {
+            let obj = {
+                id: products.length + 1,
+                image: document.getElementById("cimagee").value,
+                title: document.getElementById("ctitlee").value,
+                category: document.getElementById("ccategorye").value,
+                price: document.getElementById("cpricee").value,
+            };
+            products.push(obj);
+            localStorage.setItem("products", JSON.stringify(products));
+            display(products);
+            console.log(products);
+        }
+
+        function etid(id) {
+            let item = products.find(function (x) {
+                return x.id == id;
+            });
+            document.getElementById("imagee").value = item.image;
+            document.getElementById("titlee").value = item.title;
+            document.getElementById("categorye").value = item.category;
+            document.getElementById("pricee").value = item.price;
+            etidId = id;
+        }
+
+        function update() {
+            products.forEach(function (item) {
+                if (item.id == etidId) {
+                    item.image = document.getElementById("imagee").value;
+                    item.title = document.getElementById("titlee").value;
+                    item.category = document.getElementById("categorye").value;
+                    item.price = document.getElementById("pricee").value;
+                }
+            });
+            etidId = null;
+            display(products);
+        }
+
+        function go(){
+            let search=document.getElementById("search");
+
+            search.scrollIntoView({
+                behavior:"smooth",
+                block:"center"
+            });
+            search.focus();
+        }
+
+        function closepopup() {
+            document.getElementById("tabledata").style.display = "none";
+        }
+        display(products);
+
+
+
+    </script>
+</body>
+
+</html>
