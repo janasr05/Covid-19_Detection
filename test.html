@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="test1.css">
+
+</head>
+
+<body>
+    <div class="fulldontainer">
+        <header>
+            <div>
+                <input type="text" id="search" placeholder="Search Products Here">
+
+            </div>
+            <div class="iconsheader">
+                <i class="fa-regular fa-envelope" style="color: rgb(5, 5, 5);"></i>
+                <i class="fa-regular fa-bell-slash" style="color: rgb(5, 5, 5);"></i>
+                <i class="fa-regular fa-house" style="color: rgb(5, 5, 5);"></i>
+                <i class="fa-regular fa-registered" style="color: rgb(5, 5, 5);"></i>
+            </div>
+        </header>
+        <div class="asidemain">
+            <aside>
+                <div>
+                    <p onclick="products('fruits')"><i class="fa-solid fa-layer-group"
+                            style="color: rgb(5, 5, 5);"></i>Products</p>
+                </div>
+                <div>
+                    <p onclick="products('healthy')"><i class="fa-solid fa-tag" style="color: rgb(5, 5, 5);"></i>Orders
+                        Cards</p>
+                </div>
+                <div>
+                    <p onclick="products('vegetable')"><i class="fa-solid fa-right-to-bracket"
+                            style="color: rgb(5, 5, 5);"></i>Logout</p>
+                </div>
+
+            </aside>
+
+            <main>
+                <div class="date">
+                    <div>
+                        <i class="fa-regular fa-calendar" style="color: rgb(5, 5, 5);"></i>
+                        <P>Oct30,2019</P>
+                        <p>-Nov 30,2029</p>
+
+                    </div>
+                    <div class="smalltext">
+                        <i class="fa-solid fa-up-right-from-square" style="color: rgb(5, 5, 5);"></i>
+                        <p>Export</p>
+                    </div>
+                    <div class="smalltext">
+                        <i class="fa-solid fa-share-nodes" style="color: rgb(5, 5, 5);"></i>
+                        <p>Share</p>
+                    </div>
+                    <div class="smalltext">
+
+                        <button><i class="fa-solid fa-plus" style="color: rgb(240, 233, 233);"></i>Add Nown</button>
+                    </div>
+                </div>
+                <div id="tabledata"></div>
+            </main>
+            <div id="show"></div>
+        </div>
+    </div>
+    <script>
+        let data = [
+            {
+                id: 1, title: "Lemon", price: "400", image: "https://demo.xpeedstudio.com/marketov2/home5/wp-content/uploads/sites/5/2018/05/2-600x600.png", category: "fruits"
+            },
+            {
+                id: 2, title: "Pear", price: "390", image: "https://demo.xpeedstudio.com/marketov2/home5/wp-content/uploads/sites/5/2018/05/08-1-300x300.png", category: "fruits"
+            },
+            {
+                id: 3, title: "Pomegranate", price: "234", image: "https://demo.xpeedstudio.com/marketov2/home5/wp-content/uploads/sites/5/2018/05/10-300x300.png", category: "fruits"
+            },
+            {
+                id: 4, title: "Guava", price: "190", image: "https://demo.xpeedstudio.com/marketov2/home5/wp-content/uploads/sites/5/2018/05/09-300x300.png", category: "vegetable"
+            },
+            {
+                id: 5, title: "Pineapple", price: "352", image: "https://demo.xpeedstudio.com/marketov2/home5/wp-content/uploads/sites/5/2018/05/3-300x300.png", category: "fruits"
+            },
+            {
+                id: 6, title: "Watermelon", price: "785", image: "https://demo.xpeedstudio.com/marketov2/home5/wp-content/uploads/sites/5/2018/05/03-300x300.png", category: "healthy"
+            },
+            {
+                id: 7, title: "Mango", price: "289", image: "https://demo.xpeedstudio.com/marketov2/home5/wp-content/uploads/sites/5/2018/05/13-1-300x300.png", category: "vegetable"
+            },
+            {
+                id: 8, title: "Orange", price: "342", image: "https://demo.xpeedstudio.com/marketov2/home5/wp-content/uploads/sites/5/2018/05/12-300x300.png", category: "vegetable"
+            },
+            {
+                id: 9, title: "Banana", price: "907", image: "https://demo.xpeedstudio.com/marketov2/home5/wp-content/uploads/sites/5/2018/05/1-300x300.png", category: "healthy"
+            },
+            {
+                id: 10, title: "Apple", price: "325", image: "https://demo.xpeedstudio.com/marketov2/home5/wp-content/uploads/sites/5/2018/05/10-300x300.png", category: "healthy"
+            }
+        ];
+
+if (!localStorage.getItem("data")) {
+    localStorage.setItem("data", JSON.stringify(data));
+}
+
+data = JSON.parse(localStorage.getItem("data")) || [];
+let card = JSON.parse(localStorage.getItem("card")) || [];
+
+
+
+       
+function display(data) {
+    let table = document.getElementById("tabledata");
+    table.innerHTML = "";
+
+    data.forEach(function (item) {
+        table.innerHTML += `
+            <div id="cards">
+                <img class="rdimageca" src="${item.image}">
+                <h2>${item.title}</h2>
+
+                <div>
+                    <p>${item.price}</p>
+                    <p>60% Off</p>
+                </div>
+
+                <div>
+                    <div>
+                        <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+                        <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+                        <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+                        <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+                    </div>
+
+                    <p>4.0</p>
+                    <p>472 Reviews</p>
+                </div>
+
+                <button onclick="Add(${item.id})">
+                    <i class="fa-regular fa-credit-card"></i> Add
+                </button>
+
+                <button onclick="Order(${item.id})">Order</button>
+                <button onclick="view(${item.id})">view</button>
+            </div>
+        `;
+    });
+}
+function Add(id){
+    let item=data.find(function(item){
+        return item.id ==id;
+    });
+    card.push(item);
+    localStorage.setItem("card",JSON.stringify(card));
+}
+
+function view(id){
+    let item=data.filter(function(x){
+        return x.id==id;
+    });
+
+    localStorage.setItem("view",JSON.stringify(item));
+    window.location.href="likecart.html";
+}
+
+
+display(data);
+
+
+    </script>
+</body>
+
+</html>

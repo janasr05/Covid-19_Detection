@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cart</title>
+    <link rel="stylesheet" href="test1.css">
+</head>
+
+<body>
+    <style>
+        .delete{
+            width: 30px;
+            height: 30px;
+        }
+    </style>
+    <h1>My Cart</h1>
+    <a href="index.html">Back</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Delete</th>
+                
+            </tr>
+        </thead>
+        <tbody id="show"></tbody>
+    </table >
+
+    <script>
+        let card = JSON.parse(localStorage.getItem("card")) || [];
+
+        function display(card) {
+            let table = document.getElementById("show");
+            table.innerHTML = "";
+            card.forEach(function (item) {
+                table.innerHTML += `
+         <tr>
+            <td><img src="${item.image}"></td>
+            <td>${item.title}</td>
+            <td>${item.price}</td>
+            <td><button class="delete" onclick="del(${item.id})">delete</button></td>
+
+
+            </tr>
+        
+        
+        `;
+
+            });
+        }
+
+        function del(id){
+            let item=card.filter(function(x){
+                return x.id !=id;
+            });
+            card=item;
+            localStorage.setItem("card",JSON.stringify(card));
+            display(card);
+        }
+        display(card);
+        console.log(card);
+    </script>
+</body>
+
+</html>

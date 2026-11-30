@@ -1,0 +1,154 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    width: 100%;
+    height: 400vh;
+    font-family: "poppins";
+    cursor: pointer;
+    
+}
+
+.fulldontainer{
+    width: 100%;
+    height: 500vh;
+    font-family: "poppins";
+    cursor: pointer;
+}
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2%;
+    width: 100%;
+    height: 60px;
+    border: 1px solid rgb(237, 231, 231);
+    position: fixed;
+    overflow-y: auto;
+
+
+}
+.asidemain{
+    display: flex;
+    flex: 1;
+   padding-top: 60px;
+   padding-left: 220px;
+
+}
+aside{
+     width: 220px;
+     height: 100vh;
+     position: fixed;
+     
+     left: 0;
+     border-right: 1px solid rgb(237, 231, 231) ;
+     padding-left:  2%;
+     display: flex;
+     flex-direction: column;
+     
+     
+
+
+}
+aside div{
+   margin-top: 25%;
+   width: 180px;
+   height: 40px;
+  
+   border-radius: 10px;
+   
+}
+aside div p{
+    margin-top: 4%;
+    margin-left: 2%;
+    width: 135px;
+    
+
+    
+}
+header input{
+    width: 300px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid #aca7a7;
+    padding-left:3%;
+    
+}
+
+.iconsheader{
+    width: 200px;
+    font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+aside div:hover{
+    background-color: #6c4ce4;
+    color: aliceblue;
+
+}
+main{
+    flex: 1;
+    background-color: aliceblue;
+    overflow-y: auto;
+   height: 200vh;
+
+
+}
+.date{
+    display: flex;
+    justify-content: end;
+    padding-right: 2%;
+    margin-top: 2%;
+    
+}
+.date div{
+    display: flex;
+   
+    
+    align-items: center;
+    margin: 10px;
+    background-color: white;
+    border: 1px solid #f2eded;
+    height: 40px;
+    border-radius: 10px;
+   
+
+   
+}
+.smalltext p{
+    padding-left: 5%;
+    width: 110px;
+    
+}
+.smalltext button{
+    margin-left: 10px;
+    width: 100px;
+    height: 30px;
+    border-radius: 6px;
+    border: none;
+    background-color: #6c4ce4;
+    color: white;
+    
+
+}
+#tabledata {
+    
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+.rdimageca {
+    width: 200px;
+    height: 200px;
+    
+}

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+
+    <style>
+
+        .container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .products {
+            width: 60%;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 150px;
+            padding: 15px;
+            border: 1px solid black;
+            text-align: center;
+        }
+
+        .cart {
+            width: 35%;
+            border: 1px solid black;
+            padding: 15px;
+        }
+
+        button {
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .bill {
+            border-top: 1px solid black;
+            margin-top: 15px;
+            padding-top: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h2>My Shop</h2>
+
+    <div class="container">
+
+        <div class="products" id="products"></div>
+
+        <div class="cart">
+
+            <h2>My Cart</h2>
+
+            <div id="cart"></div>
+
+            <div class="bill">
+
+                <h3 id="subtotal">Subtotal: ₹0</h3>
+
+                <h3 id="discount">Discount (10%): ₹0</h3>
+
+                <h3 id="tax">Tax (5%): ₹0</h3>
+
+                <h2 id="total">Grand Total: ₹0</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let data = [
+            {id: 1, name: "Mobile", price: 15000},
+            {id: 2, name: "Laptop", price: 45000},
+            {id: 3, name: "Headphone", price: 1500},
+            {id: 4, name: "Watch", price: 2500},
+            {id: 5, name: "Keyboard", price: 1000}
+        ];
+
+        let card = JSON.parse(localStorage.getItem("card")) || [];
+
+        function display(data) {
+
+            let products = document.getElementById("products");
+
+            products.innerHTML = "";
+
+            data.forEach(function(item) {
+
+                products.innerHTML += `
+                    <div class="card">
+
+                        <h3>${item.name}</h3>
+
+                        <p>Price: ₹${item.price}</p>
+
+                        <button onclick="addCart(${item.id})">
+                            Add To Cart
+                        </button>
+
+                    </div>
+                `;
+
+            });
+        }
+
+        function addCart(id) {
+
+            let product = card.find(function(item) {
+                return item.id == id;
+            });
+
+            if (product) {
+
+                product.qut++;
+
+            } else {
+
+                let product = data.find(function(item) {
+                    return item.id == id;
+                });
+
+                card.push({...product, qut: 1});
+
+            }
+
+            localStorage.setItem("card", JSON.stringify(card));
+
+            displayCart();
+
+        }
+
+        function displayCart() {
+
+            let table = document.getElementById("cart");
+
+            table.innerHTML = "";
+
+            let subtotal = 0;
+
+            card.forEach(function(item) {
+
+                table.innerHTML += `
+                    <p>
+                        ${item.name} - ₹${item.price}
+
+                        <button onclick="qut(${item.id}, -1)">-</button>
+
+                        ${item.qut}
+
+                        <button onclick="qut(${item.id}, 1)">+</button>
+
+                        <button onclick="del(${item.id})">Delete</button>
+
+                    </p>
+                `;
+
+                subtotal = subtotal + (item.price * item.qut);
+
+            });
+
+            let discount = subtotal * 10 / 100;
+
+            let tax = (subtotal - discount) * 5 / 100;
+
+            let total = subtotal - discount + tax;
+
+            document.getElementById("subtotal").innerHTML = "Subtotal: ₹" + subtotal;
+
+            document.getElementById("discount").innerHTML = "Discount (10%): ₹" + discount;
+
+            document.getElementById("tax").innerHTML = "Tax (5%): ₹" + tax;
+
+            document.getElementById("total").innerHTML = "Grand Total: ₹" + total;
+
+        }
+
+        function qut(id, value) {
+
+            let product = card.find(function(item) {
+                return item.id == id;
+            });
+
+            if (value == 1) {
+
+                product.qut++;
+
+            } 
+            else if (product.qut > 1) {
+
+                product.qut--;
+
+            }
+
+            localStorage.setItem("card", JSON.stringify(card));
+
+            displayCart();
+
+        }
+
+        function del(id) {
+
+            card = card.filter(function(item) {
+                return item.id != id;
+            });
+
+            localStorage.setItem("card", JSON.stringify(card));
+
+            displayCart();
+
+        }
+
+        display(data);
+
+        displayCart();
+
+    </script>
+
+</body>
+</html>
