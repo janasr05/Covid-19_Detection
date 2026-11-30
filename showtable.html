@@ -1,0 +1,25 @@
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+
+    <tbody id="userTable"></tbody>
+</table>
+
+<script>
+let allUsers = JSON.parse(localStorage.getItem("users")) || [];
+
+let table = document.getElementById("userTable");
+
+allUsers.forEach(function(user) {
+    table.innerHTML += `
+        <tr>
+            <td>${user.name}</td>
+            <td>${user.email}</td>
+        </tr>
+    `;
+});
+</script>

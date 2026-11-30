@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage Search</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Product Search</h2>
+
+    <input type="text" id="search" placeholder="Search title">
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Price</th>
+                <th>Image</th>
+            </tr>
+        </thead>
+
+        <tbody id="tabledata"></tbody>
+    </table>
+
+
+    <script>
+
+        // 1. Products Array
+
+        let products = [
+            {
+                id: 1,
+                title: "Apple",
+                price: 100,
+                image: "https://dummyjson.com/icon/1/150"
+            },
+            {
+                id: 2,
+                title: "Banana",
+                price: 50,
+                image: "https://dummyjson.com/icon/2/150"
+            },
+            {
+                id: 3,
+                title: "Jeans",
+                price: 500,
+                image: "https://dummyjson.com/icon/3/150"
+            },
+            {
+                id: 4,
+                title: "Jacket",
+                price: 800,
+                image: "https://dummyjson.com/icon/4/150"
+            },
+            {
+                id: 5,
+                title: "Orange",
+                price: 80,
+                image: "https://dummyjson.com/icon/5/150"
+            }
+        ];
+
+
+        // 2. LocalStorage Save
+
+        if (localStorage.getItem("products") === null) {
+
+            localStorage.setItem("products", JSON.stringify(products));
+
+        }
+
+
+        // 3. LocalStorage Get
+
+        let storedData = JSON.parse(localStorage.getItem("products")) || [];
+
+
+        // 4. Table Display
+
+        function display(data) {
+
+            document.getElementById("tabledata").innerHTML = "";
+
+            data.forEach(function(item) {
+
+                document.getElementById("tabledata").innerHTML += `
+                    <tr>
+                        <td>${item.id}</td>
+                        <td>${item.title}</td>
+                        <td>${item.price}</td>
+                        <td>
+                            <img src="${item.image}">
+                        </td>
+                    </tr>
+                `;
+
+            });
+
+        }
+
+
+        // 5. Initial Display
+
+        display(storedData);
+
+
+        // 6. Search
+
+        document.getElementById("search").addEventListener("input", function() {
+
+            let value = this.value.toLowerCase();
+
+            let result = storedData.filter(function(item) {
+
+                return item.title.toLowerCase().startsWith(value);
+
+            });
+
+            display(result);
+
+        });
+
+    </script>
+
+</body>
+</html>

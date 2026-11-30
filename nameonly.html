@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aside Table</title>
+</head>
+<body>
+
+    <aside>
+        <button onclick="showData('name')">Name</button>
+        <button onclick="showData('project')">Project</button>
+        <button onclick="showData('title')">Title</button>
+        <button onclick="showData('price')">Price</button>
+    </aside>
+
+    <br>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th id="heading">Data</th>
+            </tr>
+        </thead>
+
+        <tbody id="tabledata"></tbody>
+    </table>
+
+    <script>
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        let table = document.getElementById("tabledata");
+
+        function showData(type) {
+
+            table.innerHTML = "";
+
+            document.getElementById("heading").innerHTML = type;
+
+            users.forEach(function(item) {
+
+                if (type == "name") {
+                    table.innerHTML += `<tr><td>${item.name}</td></tr>`;
+                }
+
+                else if (type == "project") {
+                    table.innerHTML += `<tr><td>${item.project}</td></tr>`;
+                }
+
+                else if (type == "title") {
+                    table.innerHTML += `<tr><td>${item.title}</td></tr>`;
+                }
+
+                else if (type == "price") {
+                    table.innerHTML += `<tr><td>${item.price}</td></tr>`;
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
